@@ -1,0 +1,58 @@
+@baseUrl = https://localhost:7198
+
+### Get all orders
+GET {{baseUrl}}/orders
+Accept: application/json
+
+### Get all orders with order lines
+GET {{baseUrl}}/orders?includeOrderLines=true
+Accept: application/json
+
+### Create an order
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "title": "HTTP test order",
+  "description": "Order created from OrderManagerAPI.http",
+  "orderDate": "2026-12-10T00:00:00Z",
+  "orderTotal": 2400.00,
+  "customerId": 1,
+  "orderLines": [
+    {
+      "details": "Laptops for testing",
+      "amount": 2,
+      "price": 1200.00,
+      "productId": 1
+    }
+  ]
+}
+
+### Get an order by ID
+GET {{baseUrl}}/orders/1
+Accept: application/json
+
+### Get an order's lines
+GET {{baseUrl}}/orders/1/orderlines
+Accept: application/json
+
+### Get an order line by ID
+GET {{baseUrl}}/orders/1/orderlines/1
+Accept: application/json
+
+# The endpoints below are not implemented in the workshop starter code.
+# They will be implemented during the "Working with Copilot" workshop.
+
+### Get all products
+GET {{baseUrl}}/products
+Accept: application/json
+
+### Create a product
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+  "name": "HTTP Test Product",
+  "description": "Product created from OrderManagerAPI.http",
+  "price": 49.99
+}
